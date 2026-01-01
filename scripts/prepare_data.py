@@ -1,6 +1,14 @@
 """
 Data preparation script.
 
+NOTE: This script is currently NOT used by the training pipeline (scripts/train.py).
+Training creates splits on-the-fly using the same split functions from sequence_builder.py.
+
+This script is useful for:
+- Data exploration and statistics
+- Quick inspection of dataset properties
+- Optionally saving splits to pickle (--save_splits), though training doesn't load these
+
 Parses events, creates splits, and optionally caches processed data.
 """
 

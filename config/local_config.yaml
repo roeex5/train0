@@ -1,0 +1,89 @@
+# Local training configuration for Mac
+# Created: 2026-01-01
+
+# Model configuration
+model:
+  name: "Qwen/Qwen2.5-VL-7B-Instruct"
+  load_in_8bit: false
+  device_map: "auto"
+
+  # LoRA configuration
+  use_lora: true
+  lora_r: 32
+  lora_alpha: 64
+  lora_dropout: 0.1
+  lora_target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+
+# Training configuration (smaller for local testing)
+training:
+  num_epochs: 2  # Just 2 epochs for testing
+  batch_size: 1  # Small batch for Mac
+  gradient_accumulation_steps: 4  # Effective batch size = 4
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_ratio: 0.1
+
+  # Mixed precision
+  fp16: false
+  bf16: true  # M1 supports bfloat16
+
+  # Optimizer
+  optimizer: "adamw"
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-8
+
+  # Learning rate scheduler
+  lr_scheduler_type: "cosine"
+
+# Data configuration - LOCAL PATHS
+data:
+  data_dir: "data/Yaniv1_session_2025-12-31T10-26-33"  # Local path
+  history_length: 5
+  target_image_size: [896, 896]
+
+  # Splits
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+
+  # DataLoader
+  num_workers: 0  # No multiprocessing on Mac
+  pin_memory: false
+  prefetch_factor: 2
+
+  # Augmentation
+  apply_augmentation_train: false
+
+# Loss configuration
+loss:
+  lambda_lm: 1.0
+  lambda_action: 0.5
+  lambda_coords: 1.0
+  parse_outputs: false
+
+# Logging configuration
+logging:
+  output_dir: "checkpoints"
+  experiment_name: "qwen2.5-vl-7b-local-test"
+  wandb_project: "computer-use-agent"
+  use_wandb: false  # Disable wandb for local testing
+  log_every_n_steps: 10
+  eval_every_n_epochs: 1
+  save_every_n_epochs: 1
+  save_total_limit: 2
+
+# Hardware configuration
+hardware:
+  device: "mps"  # Use Apple Silicon
+  num_gpus: 1
+
+# Evaluation configuration
+evaluation:
+  temperature: 0.0
+  max_new_tokens: 128
