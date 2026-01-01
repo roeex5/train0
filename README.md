@@ -89,6 +89,15 @@ pytest tests/test_coordinates.py -v
 
 # Test parser
 python scripts/test_parser.py
+
+# Test dataset
+python scripts/test_dataset.py
+
+# Verify screenshot timing (ensures no data leakage)
+python tests/verify_screenshot_timing.py
+
+# Test complete pipeline with minimal model (M1 Mac compatible)
+python scripts/test_minimal_model.py
 ```
 
 ### 3. Data Access

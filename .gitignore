@@ -63,9 +63,10 @@ data/local/
 Thumbs.db
 
 # Outputs
-outputs/*.jpg
-outputs/*.png
-outputs/*.json
+outputs/**/*.jpg
+outputs/**/*.png
+outputs/**/*.json
+outputs/**/*.pkl
 
 # Config (keep templates, ignore local overrides)
 config/local_*.yaml
