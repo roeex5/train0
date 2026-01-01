@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# PyTorch
+*.pt
+*.pth
+*.ckpt
+
+# Logs and checkpoints
+logs/
+checkpoints/
+*.log
+wandb/
+runs/
+
+# Data (symlinks are tracked, but exclude any local data copies)
+*.parquet
+*.json
+*.jpg
+*.jpeg
+*.png
+data/local/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Outputs
+outputs/*.jpg
+outputs/*.png
+outputs/*.json
+
+# Config (keep templates, ignore local overrides)
+config/local_*.yaml
+
+# Environment
+.env
+.env.local
